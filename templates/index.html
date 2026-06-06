@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>List vs Set Performance Comparison</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>List vs Set Membership Check</h1>
+
+    <form method="POST">
+        <label>Enter Numbers (space separated):</label><br>
+        <input type="text" name="numbers" required><br><br>
+
+        <label>Enter Number to Search:</label><br>
+        <input type="number" name="target" required><br><br>
+
+        <button type="submit">Compare</button>
+    </form>
+
+    {% if list_time != None %}
+    <div class="result">
+        <h2>Results</h2>
+
+        <p><b>Search Result:</b> {{ result }}</p>
+
+        <p><b>List Search Time:</b> {{ list_time }} seconds</p>
+
+        <p><b>Set Search Time:</b> {{ set_time }} seconds</p>
+
+        <p><b>List Time Complexity:</b> O(n)</p>
+
+        <p><b>Set Time Complexity:</b> O(1)</p>
+
+        <h3>Conclusion</h3>
+        <p>Set membership checking is generally faster than List membership checking.</p>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
